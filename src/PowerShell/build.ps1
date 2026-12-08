@@ -32,9 +32,16 @@ $settingsPath = Join-Path $PSScriptRoot 'PSScriptAnalyzerSettings.psd1'
 
 function Invoke-Analyze {
     Import-Module PSScriptAnalyzer -ErrorAction Stop
+    # Analyze one file at a time. Passing a folder with -Recurse analyzes files in
+    # parallel, and PSScriptAnalyzer 1.25's ProvideCommentHelp rule then intermittently
+    # throws a NullReferenceException (CommandInfo.ResolveParameter is not thread-safe).
+    $files = @(
+        Get-ChildItem -Path $moduleRoot, $testsRoot -Recurse -File -Include '*.ps1', '*.psm1', '*.psd1'
+        Get-Item -LiteralPath $PSCommandPath
+    )
     $findings = @(
-        foreach ($path in @($moduleRoot, $testsRoot, $PSCommandPath)) {
-            Invoke-ScriptAnalyzer -Path $path -Recurse -Settings $settingsPath
+        foreach ($file in $files) {
+            Invoke-ScriptAnalyzer -Path $file.FullName -Settings $settingsPath
         }
     )
     if ($findings.Count -gt 0) {

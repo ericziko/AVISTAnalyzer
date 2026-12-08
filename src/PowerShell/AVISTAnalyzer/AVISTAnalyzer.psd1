@@ -12,6 +12,7 @@
     # Keep in sync with the files in Public/. A Pester test enforces this.
     FunctionsToExport    = @(
         'Get-AVISTAnalyzerInfo'
+        'Get-AVISTPopulatedKey'
     )
     CmdletsToExport      = @()
     VariablesToExport    = @()
