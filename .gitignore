@@ -34,3 +34,6 @@ src/PowerShell/tests/TestResults.xml
 
 # Local AI agent settings
 .claude/settings.local.json
+
+# NTM runtime state (pids, locks, logs)
+.ntm/
