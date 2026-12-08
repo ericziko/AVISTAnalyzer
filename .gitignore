@@ -29,5 +29,8 @@ node_modules/
 .venv/
 venv/
 
+# Pester CI output
+src/PowerShell/tests/TestResults.xml
+
 # Local AI agent settings
 .claude/settings.local.json
